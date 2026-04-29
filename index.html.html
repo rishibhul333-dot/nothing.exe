@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 A little surprise for you!</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Creepster&family=Special+Elite&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html,body{width:100%;height:100%;overflow:hidden;background:#000}
+
+        /* ===== ENTRY ===== */
+        #entry{
+            position:fixed;inset:0;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            background:
+                radial-gradient(circle at 20% 30%,rgba(255,200,220,0.35) 0%,transparent 40%),
+                radial-gradient(circle at 80% 70%,rgba(255,230,200,0.3) 0%,transparent 35%),
+                radial-gradient(circle at 50% 50%,rgba(220,200,255,0.2) 0%,transparent 50%),
+                linear-gradient(160deg,#1a0a2e 0%,#2d1045 40%,#1a1040 100%);
+            cursor:pointer;z-index:10;transition:opacity 1.2s ease;overflow:hidden;
+        }
+        #entry.fade-out{opacity:0;pointer-events:none}
+
+        .entry-particle{
+            position:absolute;pointer-events:none;
+            animation:entryFloat linear infinite;opacity:0;
+        }
+        @keyframes entryFloat{
+            0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+            10%{opacity:0.6}
+            90%{opacity:0.6}
+            100%{transform:translateY(-10vh) rotate(360deg);opacity:0}
+        }
+
+        .entry-orb{
+            width:140px;height:140px;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,180,200,0.35) 0%,rgba(255,140,180,0.12) 45%,transparent 70%);
+            animation:orbPulse 4s ease-in-out infinite;margin-bottom:2rem;
+            position:relative;
+        }
+        .entry-orb::after{
+            content:'';position:absolute;inset:25px;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,200,220,0.2),transparent 70%);
+            animation:orbPulse 4s ease-in-out infinite reverse;
+        }
+        @keyframes orbPulse{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.15);opacity:1}}
+
+        .entry-title{
+            font-family:'Quicksand',sans-serif;font-weight:300;
+            font-size:clamp(1.6rem,4vw,2.4rem);
+            color:rgba(255,220,230,0.7);letter-spacing:3px;margin-bottom:0.8rem;
+            text-shadow:0 0 30px rgba(255,180,200,0.2);
+        }
+        .entry-sub{
+            font-family:'Quicksand',sans-serif;font-weight:300;
+            font-size:clamp(0.8rem,2vw,1.1rem);
+            color:rgba(255,255,255,0.3);letter-spacing:6px;
+            animation:entryFade 3s ease-in-out infinite alternate;
+        }
+        @keyframes entryFade{0%{opacity:0.2}100%{opacity:0.55}}
+
+        .entry-music-hint{
+            position:absolute;bottom:8%;
+            font-family:'Quicksand',sans-serif;font-weight:300;
+            font-size:clamp(0.7rem,1.5vw,0.85rem);
+            color:rgba(255,255,255,0.15);letter-spacing:3px;
+        }
+
+        /* ===== INNOCENT ===== */
+        #innocent{
+            position:fixed;inset:0;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            font-family:'Caveat',cursive;
+            opacity:0;pointer-events:none;
+            transition:opacity 1s ease;overflow:hidden;
+            background:
+                radial-gradient(circle at 15% 25%,rgba(255,182,193,0.45) 0%,transparent 35%),
+                radial-gradient(circle at 85% 75%,rgba(255,218,185,0.4) 0%,transparent 30%),
+                radial-gradient(circle at 50% 40%,rgba(230,200,255,0.35) 0%,transparent 45%),
+                radial-gradient(circle at 30% 80%,rgba(200,220,255,0.25) 0%,transparent 35%),
+                linear-gradient(135deg,#fff0f5 0%,#f5e6ff 50%,#e6f0ff 100%);
+        }
+        #innocent.visible{opacity:1;pointer-events:auto}
+
+        .bg-tint{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none;z-index:0}
+
+        .floating-el{
+            position:absolute;pointer-events:none;z-index:1;
+            will-change:transform;animation:floatDrift ease-in-out infinite;
+        }
+        @keyframes floatDrift{
+            0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+            33%{transform:translateY(-22px) rotate(12deg) scale(1.05)}
+            66%{transform:translateY(12px) rotate(-8deg) scale(0.95)}
+        }
+
+        .cute-center{display:flex;flex-direction:column;align-items:center;z-index:3;pointer-events:none}
+
+        .greeting-emoji{
+            font-size:5rem;line-height:1;margin-bottom:0.6rem;
+            animation:emojiBounce 2s ease-in-out infinite;
+            filter:drop-shadow(0 4px 20px rgba(255,105,180,0.3));
+            transition:all 0.5s ease;
+        }
+        @keyframes emojiBounce{
+            0%,100%{transform:translateY(0) scale(1) rotate(0deg)}
+            25%{transform:translateY(-10px) scale(1.06) rotate(-3deg)}
+            75%{transform:translateY(-4px) scale(1.02) rotate(3deg)}
+        }
+
+        #innocent h1{
+            font-size:clamp(2.5rem,8vw,4.2rem);color:#d63384;
+            margin-bottom:0.2rem;text-shadow:0 2px 15px rgba(214,51,132,0.15);
+            transition:color 0.6s ease;
+        }
+        #innocent p{font-size:clamp(1.2rem,3.5vw,1.8rem);color:#e88ca5;margin-bottom:1.5rem;transition:color 0.6s ease}
+
+        .progress-hearts{display:flex;gap:10px;margin-bottom:0.3rem;z-index:3}
+        .heart{
+            font-size:1.8rem;color:rgba(255,105,135,0.2);
+            transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .heart.filled{
+            color:#ff6987;transform:scale(1.3);
+            text-shadow:0 0 14px rgba(255,105,135,0.5);
+            animation:heartPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes heartPop{0%{transform:scale(0.3);opacity:0}50%{transform:scale(1.6)}100%{transform:scale(1.3);opacity:1}}
+
+        #press-btn{
+            padding:16px 50px;font-size:clamp(1.3rem,3.5vw,1.8rem);
+            font-family:'Caveat',cursive;font-weight:700;
+            color:#fff;border:none;border-radius:50px;cursor:pointer;
+            position:absolute;z-index:5;
+            background:linear-gradient(135deg,#ff9a9e,#fecfef);
+            box-shadow:0 4px 18px rgba(255,154,158,0.4),0 0 35px rgba(255,154,158,0.12);
+            animation:btnFloat 3s ease-in-out infinite;
+            transition:
+                left 0.4s cubic-bezier(0.34,1.56,0.64,1),
+                top 0.4s cubic-bezier(0.34,1.56,0.64,1),
+                background 0.5s ease,box-shadow 0.4s ease,
+                transform 0.2s ease,padding 0.3s ease;
+        }
+        @keyframes btnFloat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.04)}}
+        #press-btn:hover{animation:none;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 6px 28px rgba(255,154,158,0.55),0 0 50px rgba(255,154,158,0.2)}
+        #press-btn:active{transform:translate(-50%,-50%) scale(0.95)!important}
+        #press-btn.wiggling{animation:wiggle 0.25s ease}
+        @keyframes wiggle{0%,100%{transform:translate(-50%,-50%) rotate(0deg)}25%{transform:translate(-50%,-50%) rotate(-6deg)}75%{transform:translate(-50%,-50%) rotate(6deg)}}
+
+        .burst-particle{
+            position:fixed;pointer-events:none;z-index:200;
+            animation:burstOut 0.9s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+        }
+        @keyframes burstOut{
+            0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}
+            100%{transform:translate(var(--dx),var(--dy)) scale(0) rotate(200deg);opacity:0}
+        }
+
+        /* ===== SCARE ===== */
+        #scare-overlay{position:fixed;inset:0;z-index:100;display:none;background:#000;overflow:hidden}
+        #scare-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:10;opacity:0}
+        #cooldown-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:8;opacity:0;transition:opacity 2s ease}
+
+        .eyes-container{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);display:flex;gap:60px;opacity:0;z-index:5}
+        .eye{
+            width:70px;height:85px;
+            background:radial-gradient(ellipse,#ff0000 0%,#8b0000 40%,#000 70%);
+            border-radius:50%;
+            box-shadow:0 0 30px rgba(255,0,0,0.6),0 0 60px rgba(255,0,0,0.3),0 0 100px rgba(255,0,0,0.15),inset 0 0 20px rgba(0,0,0,0.5);
+            animation:eyePulse 1.2s ease-in-out infinite;
+        }
+        @keyframes eyePulse{0%,100%{box-shadow:0 0 30px rgba(255,0,0,0.6),0 0 60px rgba(255,0,0,0.3)}50%{box-shadow:0 0 50px rgba(255,0,0,0.8),0 0 100px rgba(255,0,0,0.5)}}
+        .mouth{
+            position:absolute;top:calc(35% + 90px);left:50%;transform:translateX(-50%);
+            width:140px;height:55px;border:3px solid #330000;border-top:none;
+            border-radius:0 0 80px 80px;
+            background:radial-gradient(ellipse at top,#0a0000,#000);
+            box-shadow:0 0 20px rgba(255,0,0,0.2),inset 0 -10px 20px rgba(80,0,0,0.3);opacity:0;z-index:5;
+        }
+        .mouth::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80%;height:3px;background:#220000;border-radius:2px}
+
+        .scare-text{
+            position:absolute;bottom:10%;left:50%;transform:translateX(-50%);
+            font-family:'Creepster',cursive;font-size:clamp(2rem,7vw,4rem);
+            color:#ff0000;text-shadow:0 0 10px #ff0000,0 0 30px #ff0000,0 0 60px #990000;
+            white-space:nowrap;text-align:center;opacity:0;z-index:20;
+        }
+        .scare-text.glitching{animation:glitchText 0.08s steps(2) infinite}
+        @keyframes glitchText{
+            0%{transform:translateX(-50%) skew(0deg);text-shadow:0 0 10px #ff0000,2px 0 #00ffff}
+            25%{transform:translateX(-48%) skew(-2deg);text-shadow:-2px 0 #ff0000,0 0 30px #ff0000}
+            50%{transform:translateX(-52%) skew(1.5deg);text-shadow:0 0 10px #ff0000,-1px 0 #00ffff}
+            75%{transform:translateX(-50%) skew(-1deg);text-shadow:1px 0 #ff0000,0 0 20px #990000}
+            100%{transform:translateX(-51%) skew(0.5deg);text-shadow:0 0 10px #ff0000,0 0 40px #ff0000}
+        }
+
+        @keyframes screenShake{
+            0%{transform:translate(0,0) rotate(0)}
+            10%{transform:translate(-15px,8px) rotate(-1.5deg)}
+            20%{transform:translate(12px,-12px) rotate(1deg)}
+            30%{transform:translate(-8px,14px) rotate(-0.8deg)}
+            40%{transform:translate(14px,-8px) rotate(0.8deg)}
+            50%{transform:translate(-12px,12px) rotate(-1deg)}
+            60%{transform:translate(8px,-14px) rotate(1.2deg)}
+            70%{transform:translate(-14px,6px) rotate(-0.5deg)}
+            80%{transform:translate(12px,-6px) rotate(0.5deg)}
+            90%{transform:translate(-6px,12px) rotate(-1deg)}
+            100%{transform:translate(0,0) rotate(0)}
+        }
+        .shake{animation:screenShake 0.1s infinite}
+
+        .scanlines::after{
+            content:'';position:absolute;inset:0;
+            background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.3) 2px,rgba(0,0,0,0.3) 4px);
+            pointer-events:none;z-index:150;animation:scanScroll 0.08s linear infinite;transition:opacity 2s ease;
+        }
+        @keyframes scanScroll{from{transform:translateY(0)}to{transform:translateY(4px)}}
+
+        .noise-layer{
+            position:absolute;inset:-10%;width:120%;height:120%;
+            opacity:0.15;z-index:155;pointer-events:none;animation:noiseJitter 0.04s steps(4) infinite;transition:opacity 2s ease;
+        }
+        @keyframes noiseJitter{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}100%{transform:translate(3%,-1%)}}
+
+        .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,0.85) 100%);z-index:145;pointer-events:none;transition:opacity 2s ease}
+        .red-pulse{position:absolute;inset:0;z-index:140;pointer-events:none;animation:redPulse 0.4s ease-in-out infinite;transition:opacity 2s ease}
+        @keyframes redPulse{0%,100%{background:rgba(255,0,0,0)}50%{background:rgba(255,0,0,0.15)}}
+        .flash-overlay{position:absolute;inset:0;z-index:200;pointer-events:none;opacity:0}
+
+        .settle-text{
+            position:absolute;bottom:12%;left:50%;transform:translateX(-50%);
+            font-family:'Special Elite',cursive;font-size:clamp(1.2rem,4vw,2rem);
+            color:rgba(255,255,255,0.5);white-space:nowrap;text-align:center;
+            opacity:0;letter-spacing:3px;z-index:20;animation:settleFlicker 3s ease-in-out infinite;
+        }
+        @keyframes settleFlicker{0%,100%{opacity:0.4}30%{opacity:0.7}32%{opacity:0.1}34%{opacity:0.6}70%{opacity:0.5}72%{opacity:0}74%{opacity:0.5}}
+    </style>
+</head>
+<body>
+
+    <div id="entry">
+        <div class="entry-orb"></div>
+        <p class="entry-title">A little surprise for you</p>
+        <p class="entry-sub">tap to open</p>
+        <span class="entry-music-hint">best with sound on</span>
+    </div>
+
+    <div id="innocent">
+        <div class="bg-tint" id="bg-tint"></div>
+        <div class="cute-center">
+            <div class="greeting-emoji" id="greeting-emoji">💕</div>
+            <h1 id="main-heading">Hey Gargi!</h1>
+            <p id="main-subtitle">Just press this button for no reason...</p>
+            <div class="progress-hearts" id="progress-hearts">
+                <span class="heart" data-index="0">♡</span>
+                <span class="heart" data-index="1">♡</span>
+                <span class="heart" data-index="2">♡</span>
+            </div>
+        </div>
+        <button id="press-btn">Press Me 💖</button>
+    </div>
+
+    <div id="scare-overlay" class="scanlines">
+        <div class="noise-layer" id="noise-layer"></div>
+        <div class="vignette" id="vignette"></div>
+        <div class="red-pulse" id="red-pulse"></div>
+        <div class="flash-overlay" id="flash-overlay"></div>
+        <video id="scare-video" preload="auto" playsinline></video>
+        <video id="cooldown-video" preload="auto" playsinline></video>
+        <div class="eyes-container" id="eyes"><div class="eye"></div><div class="eye"></div></div>
+        <div class="mouth" id="mouth"></div>
+        <div class="scare-text" id="scare-text">I SEE YOU GARGI</div>
+        <div class="settle-text" id="settle-text">...I'm always watching...</div>
+    </div>
+
+<script>
+/* ================================================================
+   CONFIG
+   ================================================================ */
+const JUMPSCARE_VIDEO='https://v1.pinimg.com/videos/iht/expMp4/8a/3d/0b/8a3d0b7d3f13eb522ff90bd3744cf1f2_720w.mp4';
+const COOLDOWN_VIDEO='https://v1.pinimg.com/videos/iht/720p/f3/f3/e0/f3f3e0e7c5b3ddabda9ad0c7f07e89c9.mp4';
+const JUMPSCARE_DURATION=5;
+const JUMPSCARE_VOLUME=0.15;
+const COOLDOWN_VOLUME=0.7;
+const CLICKS_TO_SCARE=3;
+
+/* ================================================================
+   NOISE TEXTURE
+   ================================================================ */
+(function(){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d'),img=x.createImageData(256,256);for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}x.putImageData(img,0,0);document.getElementById('noise-layer').style.backgroundImage='url('+c.toDataURL()+')';})();
+
+/* ================================================================
+   ENTRY SCREEN PARTICLES
+   ================================================================ */
+(function(){
+    const entry=document.getElementById('entry');
+    const els=['💕','💗','✨','⭐','🌸','🌷','💫','☁️'];
+    for(let i=0;i<18;i++){
+        const p=document.createElement('span');
+        p.className='entry-particle';
+        p.textContent=els[Math.floor(Math.random()*els.length)];
+        p.style.left=(Math.random()*95)+'%';
+        p.style.fontSize=(0.7+Math.random()*1.1)+'rem';
+        p.style.animationDuration=(8+Math.random()*12)+'s';
+        p.style.animationDelay=(Math.random()*10)+'s';
+        entry.appendChild(p);
+    }
+})();
+
+/* ================================================================
+   FLOATING ELEMENTS (innocent screen)
+   ================================================================ */
+function spawnFloatingElements(){
+    const container=document.getElementById('innocent');
+    const emojis=['💕','💗','💖','✨','⭐','🌟','🌸','💝','🦋','💫','🩷','💜','🌷','☁️'];
+    for(let i=0;i<22;i++){
+        const el=document.createElement('span');
+        el.className='floating-el';
+        el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left=(5+Math.random()*88)+'%';
+        el.style.top=(5+Math.random()*88)+'%';
+        el.style.fontSize=(0.9+Math.random()*1.4)+'rem';
+        el.style.animationDuration=(3.5+Math.random()*4.5)+'s';
+        el.style.animationDelay=(Math.random()*4)+'s';
+        el.style.opacity=(0.18+Math.random()*0.35);
+        container.appendChild(el);
+    }
+}
+
+/* ================================================================
+   BURST PARTICLES
+   ================================================================ */
+function createBurst(x,y){
+    const emojis=['💕','✨','💗','⭐','💖','🌟','💜'];
+    for(let i=0;i<10;i++){
+        const p=document.createElement('span');
+        p.className='burst-particle';
+        p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left=x+'px';p.style.top=y+'px';
+        p.style.fontSize=(0.8+Math.random()*0.8)+'rem';
+        const angle=(Math.PI*2*i)/10+Math.random()*0.5;
+        const dist=50+Math.random()*60;
+        p.style.setProperty('--dx',Math.cos(angle)*dist+'px');
+        p.style.setProperty('--dy',Math.sin(angle)*dist+'px');
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),950);
+    }
+}
+
+/* ================================================================
+   AUDIO ENGINE — HIMAWARI MUSIC (warm, gentle, Japanese-pop feel)
+   ================================================================ */
+let musicCtx=null,musicActive=false,musicTimers=[];
+let scaryCtx=null,scaryActive=false;
+
+function makeReverb(ctx,sec){
+    const len=ctx.sampleRate*sec,buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8);}
+    const c=ctx.createConvolver();c.buffer=buf;return c;
+}
+
+function startHimawariMusic(){
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    musicCtx=ctx;musicActive=true;
+
+    const master=ctx.createGain();
+    master.gain.setValueAtTime(0,ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0.55,ctx.currentTime+3);
+    master.connect(ctx.destination);
+
+    const reverb=makeReverb(ctx,3.5);
+    const revG=ctx.createGain();revG.gain.value=0.45;
+    reverb.connect(revG);revG.connect(master);
+    const dry=ctx.createGain();dry.gain.value=0.55;dry.connect(master);
+
+    const tempo=72,beat=60/tempo;
+
+    // Chord progression: C - G - Am - F
+    const chords=[
+        {pad:[261.63,329.63,392.00],arp:[261.63,329.63,392.00,523.25,392.00,329.63],root:130.81},
+        {pad:[196.00,246.94,293.66],arp:[196.00,246.94,293.66,392.00,293.66,246.94],root:98.00},
+        {pad:[220.00,261.63,329.63],arp:[220.00,261.63,329.63,440.00,329.63,261.63],root:110.00},
+        {pad:[174.61,220.00,261.63],arp:[174.61,220.00,261.63,349.23,261.63,220.00],root:87.31}
+    ];
+
+    // Melody: 4 bars × 8 eighth notes = 32 slots (0 = rest)
+    const melody=[
+        659.25,0,587.33,0,659.25,0,783.99,0,
+        783.99,0,659.25,0,587.33,0,0,0,
+        440.00,0,523.25,0,659.25,0,587.33,0,
+        523.25,0,0,0,440.00,0,0,0
+    ];
+
+    function schedulePhrase(){
+        if(!musicActive)return;
+        const now=ctx.currentTime+0.05;
+
+        chords.forEach((chord,ci)=>{
+            const barStart=now+ci*beat*4;
+
+            // Pad — warm sustained chord
+            chord.pad.forEach(freq=>{
+                const osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=freq;
+                const lfo=ctx.createOscillator();lfo.type='sine';lfo.frequency.value=0.06+Math.random()*0.1;
+                const lfG=ctx.createGain();lfG.gain.value=0.008;
+                lfo.connect(lfG);
+                const g=ctx.createGain();
+                g.gain.setValueAtTime(0,barStart);
+                g.gain.linearRampToValueAtTime(0.045,barStart+0.6);
+                lfG.connect(g.gain);
+                g.gain.setValueAtTime(0.045,barStart+beat*3.2);
+                g.gain.linearRampToValueAtTime(0,barStart+beat*4);
+                const filt=ctx.createBiquadFilter();filt.type='lowpass';filt.frequency.value=800;filt.Q.value=0.3;
+                osc.connect(filt);filt.connect(g);g.connect(dry);g.connect(reverb);
+                osc.start(barStart);osc.stop(barStart+beat*4+0.2);lfo.start(barStart);lfo.stop(barStart+beat*4+0.2);
+            });
+
+            // Arpeggio — flowing 8th notes
+            chord.arp.forEach((freq,ai)=>{
+                const time=barStart+ai*(beat*4/chord.arp.length);
+                const osc=ctx.createOscillator();osc.type='triangle';osc.frequency.value=freq;
+                const filt=ctx.createBiquadFilter();filt.type='lowpass';filt.frequency.value=1400;filt.Q.value=0.5;
+                const g=ctx.createGain();
+                g.gain.setValueAtTime(0,time);
+                g.gain.linearRampToValueAtTime(0.022,time+0.02);
+                g.gain.exponentialRampToValueAtTime(0.001,time+beat*1.2);
+                osc.connect(filt);filt.connect(g);g.connect(dry);g.connect(reverb);
+                osc.start(time);osc.stop(time+beat*1.5);
+            });
+
+            // Sub bass
+            const sub=ctx.createOscillator();sub.type='sine';sub.frequency.value=chord.root;
+            const sg=ctx.createGain();
+            sg.gain.setValueAtTime(0,barStart);
+            sg.gain.linearRampToValueAtTime(0.03,barStart+0.4);
+            sg.gain.setValueAtTime(0.03,barStart+beat*3);
+            sg.gain.linearRampToValueAtTime(0,barStart+beat*4);
+            sub.connect(sg);sg.connect(master);
+            sub.start(barStart);sub.stop(barStart+beat*4+0.2);
+        });
+
+        // Melody — music-box quality
+        melody.forEach((freq,mi)=>{
+            if(freq===0)return;
+            const time=now+mi*(beat*0.5);
+
+            // Main tone
+            const osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=freq;
+            const g=ctx.createGain();
+            g.gain.setValueAtTime(0,time);
+            g.gain.linearRampToValueAtTime(0.038,time+0.04);
+            g.gain.exponentialRampToValueAtTime(0.001,time+beat*1.8);
+            osc.connect(g);g.connect(dry);g.connect(reverb);
+            osc.start(time);osc.stop(time+beat*2);
+
+            // Music box ping (3rd harmonic)
+            const ping=ctx.createOscillator();ping.type='sine';ping.frequency.value=freq*3;
+            const pg=ctx.createGain();
+            pg.gain.setValueAtTime(0,time);
+            pg.gain.linearRampToValueAtTime(0.009,time+0.02);
+            pg.gain.exponentialRampToValueAtTime(0.0001,time+0.35);
+            ping.connect(pg);pg.connect(dry);pg.connect(reverb);
+            ping.start(time);ping.stop(time+0.4);
+
+            // Gentle octave below shadow
+            const shadow=ctx.createOscillator();shadow.type='sine';shadow.frequency.value=freq/2;
+            const shG=ctx.createGain();
+            shG.gain.setValueAtTime(0,time);
+            shG.gain.linearRampToValueAtTime(0.012,time+0.06);
+            shG.gain.exponentialRampToValueAtTime(0.001,time+beat*2.2);
+            shadow.connect(shG);shG.connect(dry);shG.connect(reverb);
+            shadow.start(time);shadow.stop(time+beat*2.5);
+        });
+
+        const phraseDur=beat*4*4;
+        const t=setTimeout(schedulePhrase,(phraseDur-0.5)*1000);
+        musicTimers.push(t);
+    }
+
+    schedulePhrase();
+
+    // Gentle air noise
+    const nLen=ctx.sampleRate*5,nBuf=ctx.createBuffer(1,nLen,ctx.sampleRate);
+    const nd=nBuf.getChannelData(0);for(let i=0;i<nLen;i++)nd[i]=Math.random()*2-1;
+    const noise=ctx.createBufferSource();noise.buffer=nBuf;noise.loop=true;
+    const nf=ctx.createBiquadFilter();nf.type='bandpass';nf.frequency.value=500;nf.Q.value=0.3;
+    const ng=ctx.createGain();ng.gain.value=0.015;
+    noise.connect(nf);nf.connect(ng);ng.connect(master);noise.start();
+}
+
+function stopHimawariMusic(){
+    musicActive=false;musicTimers.forEach(clearTimeout);musicTimers=[];
+    if(musicCtx){musicCtx.close().catch(()=>{});musicCtx=null;}
+}
+
+/* --- Boop sound --- */
+function playBoop(){
+    if(!musicCtx)return;
+    const now=musicCtx.currentTime;
+    const osc=musicCtx.createOscillator();osc.type='sine';
+    osc.frequency.setValueAtTime(1100,now);osc.frequency.exponentialRampToValueAtTime(550,now+0.09);
+    const g=musicCtx.createGain();g.gain.setValueAtTime(0.12,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.12);
+    osc.connect(g);g.connect(musicCtx.destination);osc.start(now);osc.stop(now+0.15);
+}
+
+/* ================================================================
+   TERRIFYING MUSIC
+   ================================================================ */
+function startTerrifyingMusic(){
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();scaryCtx=ctx;scaryActive=true;
+    const master=ctx.createGain();master.gain.value=0.45;master.connect(ctx.destination);
+    [38,41].forEach(f=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;const g=ctx.createGain();g.gain.value=0.12;o.connect(g);g.connect(master);o.start();});
+    const bpm=62,dur=60/bpm;let next=ctx.currentTime+0.2;
+    (function tick(){if(!scaryActive)return;while(next<ctx.currentTime+1.5){const o1=ctx.createOscillator();o1.type='sine';o1.frequency.value=48;const g1=ctx.createGain();g1.gain.setValueAtTime(0,next);g1.gain.linearRampToValueAtTime(0.18,next+0.012);g1.gain.exponentialRampToValueAtTime(0.001,next+0.11);o1.connect(g1);g1.connect(master);o1.start(next);o1.stop(next+0.14);const o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=40;const g2=ctx.createGain();g2.gain.setValueAtTime(0,next+0.17);g2.gain.linearRampToValueAtTime(0.1,next+0.182);g2.gain.exponentialRampToValueAtTime(0.001,next+0.3);o2.connect(g2);g2.connect(master);o2.start(next+0.17);o2.stop(next+0.33);next+=dur;}setTimeout(tick,400);})();
+    setTimeout(()=>{if(!scaryActive)return;const saw=ctx.createOscillator();saw.type='sawtooth';saw.frequency.value=72;const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=140;lpf.Q.value=4;const lfo=ctx.createOscillator();lfo.type='sine';lfo.frequency.value=0.07;const lfG=ctx.createGain();lfG.gain.value=55;lfo.connect(lfG);lfG.connect(lpf.frequency);lfo.start();const g=ctx.createGain();g.gain.value=0.06;saw.connect(lpf);lpf.connect(g);g.connect(master);saw.start();},300);
+    setTimeout(()=>{if(!scaryActive)return;const len=ctx.sampleRate*5,buf=ctx.createBuffer(1,len,ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const n=ctx.createBufferSource();n.buffer=buf;n.loop=true;const bpf=ctx.createBiquadFilter();bpf.type='bandpass';bpf.frequency.value=2600;bpf.Q.value=2.5;const g=ctx.createGain();g.gain.value=0.025;const lfo=ctx.createOscillator();lfo.type='sine';lfo.frequency.value=0.07;const lfG=ctx.createGain();lfG.gain.value=0.015;lfo.connect(lfG);lfG.connect(g.gain);lfo.start();n.connect(bpf);bpf.connect(g);g.connect(master);n.start();},500);
+    setTimeout(()=>{if(!scaryActive)return;const bpf=ctx.createBiquadFilter();bpf.type='bandpass';bpf.frequency.value=113;bpf.Q.value=6;const g=ctx.createGain();g.gain.value=0.025;[110,117].forEach(f=>{const o=ctx.createOscillator();o.type='square';o.frequency.value=f;o.connect(bpf);});bpf.connect(g);g.connect(master);},700);
+    setTimeout(()=>{if(!scaryActive)return;const o=ctx.createOscillator();o.type='sine';o.frequency.value=1850;const lfo=ctx.createOscillator();lfo.type='sine';lfo.frequency.value=0.18;const lfG=ctx.createGain();lfG.gain.value=450;lfo.connect(lfG);lfG.connect(o.frequency);lfo.start();const g=ctx.createGain();g.gain.value=0.012;o.connect(g);g.connect(master);o.start();},1000);
+    setTimeout(()=>{if(!scaryActive)return;const o=ctx.createOscillator();o.type='sine';o.frequency.value=950;const lfo=ctx.createOscillator();lfo.type='sine';lfo.frequency.value=0.12;const lfG=ctx.createGain();lfG.gain.value=180;lfo.connect(lfG);lfG.connect(o.frequency);lfo.start();const g=ctx.createGain();g.gain.value=0.01;o.connect(g);g.connect(master);o.start();},1500);
+    setTimeout(()=>{if(scaryActive)(function s(){if(!scaryActive)return;setTimeout(()=>{if(!scaryActive)return;const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=250+Math.random()*700;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=200;const g=ctx.createGain();const now=ctx.currentTime;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(0.04,now+0.008);g.gain.exponentialRampToValueAtTime(0.001,now+0.22);o.connect(hp);hp.connect(g);g.connect(master);o.start(now);o.stop(now+0.25);s();},2500+Math.random()*4500);})();},2500);
+}
+function stopScaryMusic(){scaryActive=false;if(scaryCtx){scaryCtx.close().catch(()=>{});scaryCtx=null;}}
+
+/* --- Scream --- */
+function playScream(){
+    const ctx=scaryCtx;if(!ctx)return;const now=ctx.currentTime;
+    const master=ctx.createGain();master.gain.value=0.35;master.connect(ctx.destination);
+    const dist=ctx.createWaveShaper();const curve=new Float32Array(256);for(let i=0;i<256;i++){const x=(i*2)/256-1;curve[i]=(Math.PI+80)*x/(Math.PI+80*Math.abs(x));}dist.curve=curve;
+    const saw=ctx.createOscillator();saw.type='sawtooth';saw.frequency.setValueAtTime(950,now);saw.frequency.exponentialRampToValueAtTime(160,now+1);
+    const sq=ctx.createOscillator();sq.type='square';sq.frequency.setValueAtTime(680,now);sq.frequency.exponentialRampToValueAtTime(110,now+0.8);
+    const sub=ctx.createOscillator();sub.type='sine';sub.frequency.value=50;
+    const bLen=ctx.sampleRate*1.5,bBuf=ctx.createBuffer(1,bLen,ctx.sampleRate);const bd=bBuf.getChannelData(0);for(let i=0;i<bLen;i++)bd[i]=(Math.random()*2-1)*Math.exp(-i/(ctx.sampleRate*0.18));const noise=ctx.createBufferSource();noise.buffer=bBuf;
+    const g1=ctx.createGain();g1.gain.setValueAtTime(0.18,now);g1.gain.exponentialRampToValueAtTime(0.001,now+1.6);
+    const g2=ctx.createGain();g2.gain.setValueAtTime(0.12,now);g2.gain.exponentialRampToValueAtTime(0.001,now+1.2);
+    const g3=ctx.createGain();g3.gain.setValueAtTime(0.22,now);g3.gain.exponentialRampToValueAtTime(0.001,now+2);
+    const gn=ctx.createGain();gn.gain.setValueAtTime(0.25,now);gn.gain.exponentialRampToValueAtTime(0.001,now+0.9);
+    saw.connect(g1);sq.connect(g2);g1.connect(dist);g2.connect(dist);dist.connect(master);sub.connect(g3);g3.connect(master);noise.connect(gn);gn.connect(master);
+    [saw,sq,sub,noise].forEach(s=>s.start(now));[saw,sq,sub,noise].forEach(s=>s.stop(now+2.2));
+}
+
+/* ================================================================
+   VIDEO PRELOAD
+   ================================================================ */
+const scareVid=document.getElementById('scare-video'),coolVid=document.getElementById('cooldown-video');
+let scareVidReady=false,coolVidReady=false;
+scareVid.src=JUMPSCARE_VIDEO;scareVid.volume=JUMPSCARE_VOLUME;scareVid.load();
+coolVid.src=COOLDOWN_VIDEO;coolVid.volume=COOLDOWN_VOLUME;coolVid.load();
+scareVid.addEventListener('canplaythrough',()=>{scareVidReady=true;});
+scareVid.addEventListener('error',()=>{scareVidReady=false;});
+coolVid.addEventListener('canplaythrough',()=>{coolVidReady=true;});
+coolVid.addEventListener('error',()=>{coolVidReady=false;});
+
+/* ================================================================
+   DOM REFS
+   ================================================================ */
+const innocent=document.getElementById('innocent');
+const btn=document.getElementById('press-btn');
+const heading=document.getElementById('main-heading');
+const subtitle=document.getElementById('main-subtitle');
+const greetEmoji=document.getElementById('greeting-emoji');
+const bgTint=document.getElementById('bg-tint');
+const hearts=document.querySelectorAll('.heart');
+const overlay=document.getElementById('scare-overlay');
+const flash=document.getElementById('flash-overlay');
+const eyes=document.getElementById('eyes');
+const mouth=document.getElementById('mouth');
+const text=document.getElementById('scare-text');
+const settleTxt=document.getElementById('settle-text');
+const vignette=document.getElementById('vignette');
+const redPulse=document.getElementById('red-pulse');
+const noiseL=document.getElementById('noise-layer');
+
+/* ================================================================
+   CLICK PROGRESSION
+   ================================================================ */
+const clickData=[
+    {emoji:'😄',heading:'Oopsie!',subtitle:'Haha try to catch it this time!',btnText:'Catch me! 💕',
+     btnBg:'linear-gradient(135deg,#ff758c,#ff7eb3)',headingColor:'#e74c8b',subColor:'#f5a0bc',
+     tint:'rgba(255,150,150,0.08)'},
+    {emoji:'🙈',heading:'Almost got it!',subtitle:'One more try, you can do it!',btnText:'Last try! 🎯',
+     btnBg:'linear-gradient(135deg,#f06292,#ff5e94)',headingColor:'#d81b60',subColor:'#f48fb1',
+     tint:'rgba(255,100,130,0.12)'}
+];
+
+const safePositions=[
+    {x:18,y:20},{x:78,y:18},{x:15,y:78},{x:80,y:76},
+    {x:18,y:48},{x:82,y:50},{x:50,y:82}
+];
+
+let clickCount=0,entryDone=false,currentPosIdx=-1;
+
+function moveButton(){
+    let idx;do{idx=Math.floor(Math.random()*safePositions.length)}while(idx===currentPosIdx);
+    currentPosIdx=idx;
+    btn.style.left=safePositions[idx].x+'%';
+    btn.style.top=safePositions[idx].y+'%';
+}
+
+/* ================================================================
+   ENTRY SCREEN
+   ================================================================ */
+document.getElementById('entry').addEventListener('click',function(){
+    if(entryDone)return;entryDone=true;
+    this.classList.add('fade-out');
+    setTimeout(()=>{
+        this.style.display='none';
+        innocent.classList.add('visible');
+        spawnFloatingElements();
+        startHimawariMusic();
+    },1200);
+});
+
+/* ================================================================
+   BUTTON CLICK
+   ================================================================ */
+btn.addEventListener('click',function(e){
+    clickCount++;
+    const rect=btn.getBoundingClientRect();
+    const bx=rect.left+rect.width/2,by=rect.top+rect.height/2;
+
+    if(clickCount<CLICKS_TO_SCARE){
+        const d=clickData[clickCount-1];
+        playBoop();createBurst(bx,by);
+
+        hearts[clickCount-1].textContent='💖';
+        hearts[clickCount-1].classList.add('filled');
+
+        greetEmoji.textContent=d.emoji;
+        heading.textContent=d.heading;heading.style.color=d.headingColor;
+        subtitle.textContent=d.subtitle;subtitle.style.color=d.subColor;
+        btn.textContent=d.btnText;btn.style.background=d.btnBg;
+
+        bgTint.style.background=d.tint;bgTint.style.opacity='1';
+
+        btn.classList.add('wiggling');
+        setTimeout(()=>{btn.classList.remove('wiggling');moveButton();},250);
+    } else {
+        triggerScare();
+    }
+});
+
+/* ================================================================
+   SCARE SEQUENCE
+   ================================================================ */
+function triggerScare(){
+    stopHimawariMusic();
+    innocent.classList.remove('visible');
+
+    setTimeout(()=>{
+        startTerrifyingMusic();playScream();
+        overlay.style.display='block';
+
+        setTimeout(()=>{flash.style.background='#fff';flash.style.opacity='1';},50);
+        setTimeout(()=>{flash.style.opacity='0';},110);
+        setTimeout(()=>{flash.style.background='#000';flash.style.opacity='1';},130);
+        setTimeout(()=>{flash.style.opacity='0';},170);
+        setTimeout(()=>{flash.style.background='#ff0000';flash.style.opacity='1';},190);
+        setTimeout(()=>{flash.style.opacity='0';},230);
+
+        setTimeout(()=>{
+            overlay.classList.add('shake');
+            if(scareVidReady){scareVid.style.opacity='1';scareVid.currentTime=0;scareVid.volume=JUMPSCARE_VOLUME;scareVid.play().catch(()=>{});}
+            else{eyes.style.transition='opacity 0.08s';eyes.style.opacity='1';mouth.style.transition='opacity 0.12s 0.04s';mouth.style.opacity='1';}
+            text.style.opacity='1';text.classList.add('glitching');
+        },250);
+
+        setTimeout(()=>{text.textContent="YOU SHOULDN'T HAVE CLICKED";text.style.fontSize='clamp(1.6rem,5.5vw,3rem)';},3500);
+
+        const cutoff=JUMPSCARE_DURATION*1000;
+        setTimeout(()=>{
+            overlay.classList.remove('shake');
+            text.classList.remove('glitching');text.style.transition='opacity 1.5s';text.style.opacity='0';
+            if(scareVidReady){scareVid.style.transition='opacity 1.5s';scareVid.style.opacity='0';setTimeout(()=>{scareVid.pause();scareVid.currentTime=0;},1500);}
+            else{eyes.style.transition='opacity 2s';eyes.style.opacity='0';mouth.style.transition='opacity 2s';mouth.style.opacity='0';}
+            stopScaryMusic();redPulse.style.opacity='0';noiseL.style.opacity='0.04';
+            vignette.style.background='radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.6) 100%)';
+        },cutoff);
+
+        setTimeout(()=>{
+            if(coolVidReady){coolVid.volume=COOLDOWN_VOLUME;coolVid.currentTime=0;coolVid.play().catch(()=>{});coolVid.style.opacity='1';}
+            text.style.display='none';
+            settleTxt.style.color='rgba(255,255,255,0.4)';settleTxt.style.opacity='1';settleTxt.style.transition='opacity 3s';
+        },cutoff+500);
+
+        setTimeout(()=>{
+            if(coolVidReady){coolVid.style.transition='opacity 5s';coolVid.style.opacity='0.3';}
+            settleTxt.style.transition='opacity 5s';settleTxt.style.opacity='0.2';
+        },cutoff+10000);
+    },180);
+}
+</script>
+</body>
+</html>
